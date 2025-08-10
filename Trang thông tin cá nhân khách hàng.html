@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Thông tin cá nhân & Ðon hàng</title>
+  <link rel="stylesheet" href="profile.css"/>
+  <link rel="stylesheet" href="./../../../components/Customer/customer-header.css">
+  <link rel="stylesheet" href="./../../../components/Customer/customer-footer.css">
+</head>
+<body>
+
+    <div id="header-container"></div>
+  <div class="container">
+    <section class="profile-card">
+      <h2>Thông tin cá nhân</h2>
+      
+      <div class="info">
+        <div><strong>H? tên:</strong> My</div>
+        <div><strong>Gi?i tính:</strong> N?</div>
+        <div><strong>Username:</strong> user</div>
+      </div>
+    </section>
+
+    <div class="order-list">
+    
+    </div>
+    </div>
+  </div>
+  <div id="footer-container"></div>
+</body>
+<script>
+    fetch("./../../../components/Customer/header.html")
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById("header-container").innerHTML = data;
+      setupHeader(); 
+    });
+    fetch("./../../../components/Customer/footer.html")
+      .then(res => res.text())
+      .then(data => document.getElementById("footer-container").innerHTML = data);
+
+
+    function setupHeader() {
+      const isLoggedIn = localStorage.getItem("login") === "true";
+
+      const userBox = document.getElementById("userBox");
+      const loginBtn = document.getElementById("loginBtn");
+      const cartic = document.getElementById("cart");
+
+      if (!userBox || !loginBtn) return; 
+
+      if (isLoggedIn) {
+        loginBtn.style.display = "none";
+        userBox.style.display = "flex";
+        cartic.style.display = "flex";
+
+        const name = localStorage.getItem("name") || "Ngu?i dùng";
+        document.getElementById("userAvatar").textContent = "U";
+        document.getElementById("userName").textContent = `Xin chào ${name}`;
+      } else {
+        userBox.style.display = "none";
+        cartic.style.display = "none";
+        loginBtn.style.display = "inline-block";
+      }
+
+      const logoutBtn = document.querySelector(".logout-btn");
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", () => {
+          localStorage.removeItem("login");
+          localStorage.removeItem("username");
+          location.reload();
+        });
+      }
+    }
+    const orderList = document.querySelector(".order-list");
+    const orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+    if (orders.length === 0) {
+    orderList.innerHTML = "<p>B?n chua có don hàng nào.</p>";
+    } else {
+    orders.reverse().forEach(order => {
+        const orderDiv = document.createElement("div");
+        orderDiv.className = "order-card";
+        orderDiv.innerHTML = `
+        <div class="order-header">
+            <span>Ðon hàng #${order.id}</span>
+            <span class="status completed">${order.status}</span>
+        </div>
+        <div class="order-info">
+            <p>Ngày d?t: ${order.date}</p>
+            <p class="amount">T?ng ti?n: ${order.total.toLocaleString("vi-VN")} ?</p>
+            <p>Thanh toán: ${order.payment}</p>
+            <p>Ð?a ch?: ${order.address}</p>
+        </div>
+        <div class="order-actions">
+            <button onclick='alert("Chi ti?t don hàng chua du?c h? tr?.")'>Chi ti?t</button>
+            <button class="review-btn">Ðánh giá</button>
+        </div>
+        `;
+        orderList.appendChild(orderDiv);
+    });
+    }
+
+</script>
+</html>
+
+
+

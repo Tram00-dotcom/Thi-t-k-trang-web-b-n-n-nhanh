@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Danh sách s?n ph?m - TechSphere</title>
+  <link rel="stylesheet" href="./../../../components/Customer/customer-header.css">
+  <link rel="stylesheet" href="./../../../components/Customer/customer-footer.css">
+  <link rel="stylesheet" href="products.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div id="header-container"></div>
+
+<main class="products-page">
+
+  <section class="product-filter">
+    <div class="search-box">
+        <button class="search-btn"><i class="fas fa-search"></i></button>
+        <input type="search" id="search-input"placeholder="Tìm ki?m..." class="search-input">
+    </div>
+       
+    <button class="category-btn selected">T?t c?</button>
+    <button class="category-btn" data-category="Gà rán"><img src="./../../../assets/logos/chick.jpg" >Gà rán</button>
+    <button class="category-btn" data-category="Burgur"><img src="./../../../assets/logos/burgur.jpg" >Hamburgur</button>
+    <button class="category-btn" data-category="Pizza"><img src="./../../../assets/logos/pizza.jpg" >Pizza</button>
+    <button class="category-btn" data-category="Ð? u?ng"><img src="./../../../assets/logos/drinks.jpg">Ð? u?ng</button>
+  </section>
+
+  <section class="product-display">
+    <div class="products-grid" id="products-container"></div>
+  </section>
+
+  
+
+</main>
+
+<div id="footer-container"></div>
+
+</body>
+<script src="./../../../assets/data/products.js"></script>
+<script>
+  fetch("./../../../components/Customer/header.html")
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById("header-container").innerHTML = data;
+      setupHeader(); 
+    });
+    
+  fetch("./../../../components/Customer/footer.html")
+    .then(res => res.text())
+    .then(data => document.getElementById("footer-container").innerHTML = data);
+
+    function setupHeader() {
+      const isLoggedIn = localStorage.getItem("login") === "true";
+
+      const userBox = document.getElementById("userBox");
+      const loginBtn = document.getElementById("loginBtn");
+      const cartic = document.getElementById("cart");
+
+      if (!userBox || !loginBtn) return; 
+
+      if (isLoggedIn) {
+        loginBtn.style.display = "none";
+        userBox.style.display = "flex";
+        cartic.style.display = "flex";
+
+        const name = localStorage.getItem("name") || "Ngu?i dùng";
+        document.getElementById("userAvatar").textContent = "U";
+        document.getElementById("userName").textContent = `Xin chào ${name}`;
+      } else {
+        userBox.style.display = "none";
+        loginBtn.style.display = "inline-block";
+      }
+
+      const logoutBtn = document.querySelector(".logout-btn");
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", () => {
+          localStorage.removeItem("login");
+          localStorage.removeItem("username");
+          location.reload();
+        });
+      }
+    }
+
+  const container = document.getElementById('products-container');
+  const searchInput = document.getElementById('search-input');
+  const categoryButtons = document.querySelectorAll('.category-btn');
+
+  function formatCurrency(number) {
+    return number.toLocaleString('vi-VN', {
+      style: 'currency',
+      currency: 'VND'
+    });
+  }
+
+  function renderProducts(filterCategory = 'T?t c?', keyword = '') {
+    container.innerHTML = '';
+
+    const filtered = products.filter(p => {
+      const matchCategory = filterCategory === 'T?t c?' || p.category === filterCategory;
+      const matchKeyword = p.name.toLowerCase().includes(keyword.toLowerCase());
+      return matchCategory && matchKeyword;
+    });
+
+    filtered.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <img src="${p.image}" alt="${p.name}">
+        <h4>${p.name}</h4>
+        <p class="price">${formatCurrency(p.price)}</p>
+      `;
+      card.addEventListener('click', () => {
+        localStorage.setItem('selectedProduct', JSON.stringify(p));
+        window.location.href = `./../../Customer/Product_detail/product-detail.html`;
+      });
+      container.appendChild(card);
+    });
+  }
+
+  categoryButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelector('.category-btn.selected')?.classList.remove('selected');
+      btn.classList.add('selected');
+      const selectedCategory = btn.dataset.category || 'T?t c?';
+      renderProducts(selectedCategory, searchInput.value);
+    });
+  });
+
+  searchInput.addEventListener('input', () => {
+    const currentCategory = document.querySelector('.category-btn.selected')?.dataset.category || 'T?t c?';
+    renderProducts(currentCategory, searchInput.value);
+  });
+
+  renderProducts();
+</script>
+
+</html>

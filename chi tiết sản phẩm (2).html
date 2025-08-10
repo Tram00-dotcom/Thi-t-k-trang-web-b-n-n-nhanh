@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chi ti?t s?n ph?m</title>
+  <link rel="stylesheet" href="./../../../components/Customer/customer-header.css" />
+  <link rel="stylesheet" href="./../../../components/Customer/customer-footer.css" />
+  <link rel="stylesheet" href="product-detail.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+  <div id="header-placeholder"></div>
+  <script>
+    fetch('./../../../components/Customer/header.html')
+      .then(res => res.text())
+      .then(data => {
+          document.getElementById("header-placeholder").innerHTML = data;
+          setupHeader(); 
+        });
+  </script>
+
+  <main class="container">
+    <h1 class="product-title">Tên s?n ph?m</h1>
+
+    <div class="product-main">
+      <div class="product-images">
+        <img src="https://via.placeholder.com/400" class="main-image" alt="?nh s?n ph?m" />
+      </div>
+
+      <div class="product-options">
+        <label>Ch?n size:</label>
+        <div class="variant-group">
+          
+          <div class="variant-options">
+            <span class="variant-option selected">M</span>
+          </div>
+          <div class="variant-options">
+            <span class="variant-option ">L</span>
+          </div>
+                    <div class="variant-options">
+            <span class="variant-option ">XL</span>
+          </div>
+        </div>
+
+
+        <div class="price-box">
+          <span class="current-price">0?</span>
+          <span class="old-price"></span>
+        </div>
+
+        <div class="button-group">
+          <button class="btn add-cart">Thêm vào gi?</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-info">
+      <div class="info-block">
+        <h2>Thông tin s?n ph?m</h2>
+        <ul id="product-description">
+        </ul>
+      </div>
+
+    <div class="product-reviews">
+      <h2>Ðánh giá s?n ph?m</h2>
+      <div class="review-summary">
+        <strong>5.0</strong>/5.0 t? 2 dánh giá
+      </div>
+      <div class="review-item">
+        <strong>Nam Nguy?n</strong> - 2025-08-06<br />
+        <span class="variant">Size: L</span><br />
+        <p>Ngon!</p>
+      </div>
+      <div class="review-item">
+        <strong>Hà Phuong</strong> - 2025-08-05<br />
+        <span class="variant">Size: XL</span><br />
+        <p>Giá ?n, nên an th?.</p>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+  <script>
+    fetch('./../../../components/Customer/footer.html')
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById('footer-placeholder').innerHTML = data;
+      });
+
+    function setupHeader() {
+      const isLoggedIn = localStorage.getItem("login") === "true";
+
+      const userBox = document.getElementById("userBox");
+      const loginBtn = document.getElementById("loginBtn");
+      const cartic = document.getElementById("cart");
+
+      if (!userBox || !loginBtn) return; 
+
+      if (isLoggedIn) {
+        loginBtn.style.display = "none";
+        userBox.style.display = "flex";
+        cartic.style.display = "flex";
+
+        const name = localStorage.getItem("name") || "Ngu?i dùng";
+        document.getElementById("userAvatar").textContent = "U";
+        document.getElementById("userName").textContent = `Xin chào ${name}`;
+      } else {
+        userBox.style.display = "none";
+        loginBtn.style.display = "inline-block";
+      }
+
+      const logoutBtn = document.querySelector(".logout-btn");
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", () => {
+          localStorage.removeItem("login");
+          localStorage.removeItem("username");
+          location.reload();
+        });
+      }
+    }
+  </script>
+
+  <script>
+  const product = JSON.parse(localStorage.getItem('selectedProduct'));
+
+  let basePrice = 0;
+
+  function updatePriceBySize(size) {
+    let finalPrice = basePrice;
+    if (size === 'L') {
+      finalPrice *= 1.1;
+    } else if (size === 'XL') {
+      finalPrice *= 1.20;
+    }
+    document.querySelector('.current-price').textContent = finalPrice.toLocaleString('vi-VN') + '?';
+  }
+
+  if (product) {
+    document.querySelector('.product-title').textContent = product.name;
+    document.querySelector('.main-image').src = product.image || 'https://via.placeholder.com/400';
+    basePrice = product.price;
+    updatePriceBySize('M'); 
+
+    const descriptionElement = document.getElementById('product-description');
+    descriptionElement.innerHTML = '';
+    product.description.forEach(line => {
+      const li = document.createElement('li');
+      li.textContent = line;
+      descriptionElement.appendChild(li);
+    });
+
+    if (product.oldPrice) {
+      document.querySelector('.old-price').textContent = product.oldPrice.toLocaleString('vi-VN') + '?';
+    } else {
+      document.querySelector('.old-price').style.display = 'none';
+    }
+
+    const sizeOptions = document.querySelectorAll('.variant-option');
+    sizeOptions.forEach(option => {
+      option.addEventListener('click', function () {
+        sizeOptions.forEach(opt => opt.classList.remove('selected'));
+        this.classList.add('selected');
+        const selectedSize = this.textContent.trim();
+        updatePriceBySize(selectedSize);
+      });
+    });
+
+    const specs = document.getElementById('product-specs');
+    if (specs) {
+      specs.innerHTML = '';
+      if (product.specs) {
+        for (const key in product.specs) {
+          const row = document.createElement('tr');
+          row.innerHTML = `<td>${key}</td><td>${product.specs[key]}</td>`;
+          specs.appendChild(row);
+        }
+      } else {
+        specs.innerHTML = '<tr><td>Thông tin k? thu?t dang du?c c?p nh?t...</td></tr>';
+      }
+    }
+  } else {
+    document.querySelector('.product-title').textContent = 'Không tìm th?y s?n ph?m';
+  }
+</script>
+<script>
+  document.querySelector('.add-cart').addEventListener('click', () => {
+    if (!product) return;
+
+    const selectedSizeElement = document.querySelector('.variant-option.selected');
+    const selectedSize = selectedSizeElement ? selectedSizeElement.textContent.trim() : 'M';
+
+    let finalPrice = product.price;
+    if (selectedSize === 'L') {
+      finalPrice *= 1.05;
+    } else if (selectedSize === 'XL') {
+      finalPrice *= 1.10;
+    }
+
+    const cartData = JSON.parse(localStorage.getItem('cart')) || [];
+
+    const existing = cartData.find(item => item.name === product.name && item.color === `Size: ${selectedSize}`);
+
+    if (existing) {
+      existing.quantity += 1;
+    } else {
+      cartData.push({
+        name: product.name,
+        image: product.image || '',
+        price: Math.round(finalPrice),
+        quantity: 1,
+        color: `Size: ${selectedSize}`
+      });
+    }
+
+    localStorage.setItem('cart', JSON.stringify(cartData));
+    alert('Ðã thêm vào gi? hàng!');
+  });
+</script>
+
+</body>
+</html>

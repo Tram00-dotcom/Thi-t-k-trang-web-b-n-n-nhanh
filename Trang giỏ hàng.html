@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Gi? hàng</title>
+  <link rel="stylesheet" href="./../../../components/Customer/customer-header.css">
+  <link rel="stylesheet" href="./../../../components/Customer/customer-footer.css">
+  <link rel="stylesheet" href="cart.css">
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      fetch("./../../../components/Customer/header.html")
+        .then(res => res.text())
+        .then(data => {
+          document.getElementById("header").innerHTML = data;
+          setupHeader(); 
+        });
+      fetch("./../../../components/Customer/footer.html")
+        .then(res => res.text())
+        .then(data => document.getElementById("footer").innerHTML = data);
+
+      function setupHeader() {
+      const isLoggedIn = localStorage.getItem("login") === "true";
+
+      const userBox = document.getElementById("userBox");
+      const loginBtn = document.getElementById("loginBtn");
+      const cartic = document.getElementById("cart");
+
+      if (!userBox || !loginBtn) return; 
+
+      if (isLoggedIn) {
+        loginBtn.style.display = "none";
+        userBox.style.display = "flex";
+        cartic.style.display = "flex";
+
+        const name = localStorage.getItem("name") || "Ngu?i dùng";
+        document.getElementById("userAvatar").textContent = "U";
+        document.getElementById("userName").textContent = `Xin chào ${name}`;
+      } else {
+        userBox.style.display = "none";
+        loginBtn.style.display = "inline-block";
+      }
+
+      const logoutBtn = document.querySelector(".logout-btn");
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", () => {
+          localStorage.removeItem("login");
+          localStorage.removeItem("username");
+          location.reload();
+        });
+      }
+    }
+    });
+  </script>
+</head>
+<body>
+
+<div id="header"></div>
+
+<div class="cart-page">
+  <div class="cart-container">
+    <div class="cart-header">
+      <div class="back-button" onclick="window.history.back()">
+        <span class="arrow">?</span>
+        <span>Quay l?i</span>
+      </div>
+      <h2 class="title">Gi? hàng c?a b?n</h2>
+    </div>
+
+    <div class="cart-items" id="cart-items">
+    </div>
+
+    <div class="cart-summary">
+      <p>T?m tính: <span id="total-price" class="total-price">0d</span></p>
+      <button class="checkout-btn" onclick="handleCheckout()">Mua ngay</button>
+    </div>
+  </div>
+</div>
+
+<div id="footer"></div>
+
+<script>
+  const cartData = JSON.parse(localStorage.getItem("cart")) || [];
+
+  function formatCurrency(num) {
+    return Number(num).toLocaleString("vi-VN") + "d";
+  }
+
+  function renderCart() {
+    const cartContainer = document.getElementById("cart-items");
+    cartContainer.innerHTML = "";
+    let total = 0;
+
+    if (cartData.length === 0) {
+      cartContainer.innerHTML = `<div class="empty-cart">Gi? hàng tr?ng</div>`;
+      document.getElementById("total-price").textContent = "0d";
+      return;
+    }
+
+    cartData.forEach((item, index) => {
+      const subtotal = item.quantity * item.price;
+      total += subtotal;
+
+      const div = document.createElement("div");
+      div.className = "cart-item";
+      div.innerHTML = `
+        <img src="${item.image || "https://via.placeholder.com/120"}" alt="${item.name}">
+        <div class="item-info">
+          <p class="item-name">${item.name}</p>
+          <p class="item-variant">${item.color}</p>
+          <div class="price-quantity">
+            <span class="price">${formatCurrency(item.price)}</span>
+            <div class="quantity-controls">
+              <button onclick="changeQuantity(${index}, -1)">-</button>
+              <input type="text" value="${item.quantity}" readonly>
+              <button onclick="changeQuantity(${index}, 1)">+</button>
+            </div>
+          </div>
+        </div>
+        <button class="remove-btn" onclick="removeItem(${index})">×</button>
+      `;
+      cartContainer.appendChild(div);
+    });
+
+    document.getElementById("total-price").textContent = formatCurrency(total);
+    localStorage.setItem("cart", JSON.stringify(cartData));
+  }
+
+  function changeQuantity(index, delta) {
+    cartData[index].quantity = Math.max(1, cartData[index].quantity + delta);
+    renderCart();
+  }
+
+  function removeItem(index) {
+    cartData.splice(index, 1);
+    renderCart();
+  }
+
+  function handleCheckout() {
+    if (cartData.length === 0) {
+      alert("Gi? hàng tr?ng");
+      return;
+    }
+    localStorage.setItem("checkoutCart", JSON.stringify(cartData));
+    console.log(cartData);
+    window.location.href = "/pages/Customer/Checkout/checkout.html";
+  }
+
+  renderCart();
+
+  
+</script>
+
+</body>
+</html>
+
+

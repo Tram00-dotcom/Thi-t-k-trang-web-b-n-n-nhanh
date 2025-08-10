@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1><i class="fas fa-crown"></i> Trang qu?n lý</h1>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active" data-tab="dashboard"><i class="fas fa-tachometer-alt"></i> T?ng quan</li>
+                    <li data-tab="orders"><i class="fas fa-shopping-bag"></i> Ðon hàng</li>
+                    <li data-tab="products"><i class="fas fa-box-open"></i> S?n ph?m</li>
+                    <li data-tab="users"><i class="fas fa-users"></i> Khách hàng</li>
+                    <li data-tab="banners"><i class="fas fa-images"></i> Banners</li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User" alt="Admin">
+                    <span>Admin</span>
+                </div>
+                <button id="logout-btn"><i class="fas fa-sign-out-alt"></i> Ðang xu?t</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="tab-content active" id="dashboard">
+                <h2><i class="fas fa-tachometer-alt"></i> T?ng quan</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card revenue">
+                        <div class="stat-header">
+                            <h3>T?ng doanh thu tháng</h3>
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="stat-value">7,420,000 ?</div>
+                        <div class="stat-trend">
+                            <span class="trend-up"><i class="fas fa-arrow-up"></i> 12.5%</span> so v?i tháng tru?c
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card orders">
+                        <div class="stat-header">
+                            <h3>Ðon hàng m?i</h3>
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-value">142</div>
+                        <div class="stat-trend">
+                            <span class="trend-up"><i class="fas fa-arrow-up"></i> 8.3%</span> so v?i tháng tru?c
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card users">
+                        <div class="stat-header">
+                            <h3>Khách hàng</h3>
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-value">1,284</div>
+                        <div class="stat-trend">
+                            <span class="trend-up"><i class="fas fa-arrow-up"></i> 5.2%</span> so v?i tháng tru?c
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card products">
+                        <div class="stat-header">
+                            <h3>S?n ph?m</h3>
+                            <i class="fas fa-boxes"></i>
+                        </div>
+                        <div class="stat-value">25</div>
+                    </div>
+                </div>
+                
+                
+                    
+                    <div class="recent-orders">
+                        <h3>Ðon hàng g?n dây</h3>
+                        <div class="orders-list">
+                            <div class="order-item">
+                                <div class="order-date">2023-06-15</div>
+                                <div class="order-info">
+                                    <strong>#DH-1042</strong> - Ðang v?n chuy?n
+                                </div>
+                            </div>
+                            <div class="order-item">
+                                <div class="order-date">2023-06-14</div>
+                                <div class="order-info">
+                                    <strong>#DH-1041</strong> - Ðã hoàn thành
+                                </div>
+                            </div>
+                            <div class="order-item">
+                                <div class="order-date">2023-06-14</div>
+                                <div class="order-info">
+                                    <strong>#DH-1040</strong> - Ðang chu?n b? hàng
+                                </div>
+                            </div>
+                            <div class="order-item">
+                                <div class="order-date">2023-06-13</div>
+                                <div class="order-info">
+                                    <strong>#DH-1039</strong> - Ðã h?y
+                                </div>
+                            </div>
+                            <div class="order-item">
+                                <div class="order-date">2023-06-12</div>
+                                <div class="order-info">
+                                    <strong>#DH-1038</strong> - Ðã hoàn thành
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+
+            <div class="tab-content" id="orders">
+                <h2><i class="fas fa-shopping-bag"></i> Qu?n lý don hàng</h2>
+                
+                
+                
+                <div class="orders-grid">
+                    <div class="order-card">
+                        <div class="order-header">
+                            <span class="order-id">#DH-1042</span>
+                            <span class="order-status delivering">Ðang v?n chuy?n</span>
+                        </div>
+                        <div class="order-details">
+                            <div><strong>Ngày:</strong> 2023-06-15</div>
+                            <div><strong>Khách hàng:</strong> Nguy?n Van A</div>
+                            <div><strong>T?ng:</strong> 250,000 ?</div>
+                            <div><strong>S? lu?ng:</strong> 3</div>
+                        </div>
+                        <div class="order-actions">
+                            <button class="btn-view">Xem chi ti?t</button>
+                            <button class="btn-edit">C?p nh?t</button>
+                        </div>
+                    </div>
+                    
+                    <div class="order-card">
+                        <div class="order-header">
+                            <span class="order-id">#DH-1041</span>
+                            <span class="order-status completed">Hoàn thành</span>
+                        </div>
+                        <div class="order-details">
+                            <div><strong>Ngày:</strong> 2023-06-14</div>
+                            <div><strong>Khách hàng:</strong> Tr?n Th? B</div>
+                            <div><strong>T?ng:</strong> 750,000 ?</div>
+                            <div><strong>S? lu?ng:</strong> 5</div>
+                        </div>
+                        <div class="order-actions">
+                            <button class="btn-view">Xem chi ti?t</button>
+                            <button class="btn-edit">C?p nh?t</button>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                
+            </div>
+
+            <div class="tab-content" id="products">
+                <h2><i class="fas fa-box-open"></i> Qu?n lý s?n ph?m</h2>
+                
+                <div class="product-controls">
+                    <div class="search-filter">
+                        <div class="search-box">
+                            <input type="text" placeholder="Tìm ki?m...">
+                            <button><i class="fas fa-search"></i></button>
+                            <button class="btn-clear"><i class="fas fa-times"></i></button>
+                        </div>
+                        <div class="filter-group">
+                            <select>
+                                <option value="">T?t c?</option>
+                                <option value="Gà rán">Gà rán</option>
+                                <option value="Hamburgur">Hamburgur</option>
+                                <option value="Pizza">Pizza</option>
+                                <option value="drink">Ð? u?ng</option>
+                            </select>
+                            <select>
+                                <option value="">M?c d?nh</option>
+                                <option value="price-asc">Giá: T? th?p t?i cao</option>
+                                <option value="price-desc">Giá: T? cao t?i th?p</option>
+                            </select>
+                            <button class="btn-primary">Thêm s?n ph?m</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="products-list" id="productsContainer">
+                    
+                </div>
+                
+                
+            </div>
+
+            <div class="tab-content" id="users">
+                <h2><i class="fas fa-users"></i> Qu?n lý khách hàng</h2>
+                
+                <div class="user-controls">
+                    <div class="search-filter">
+                        <div class="search-box">
+                            <input type="text" placeholder="Tìm ki?m...">
+                            <button><i class="fas fa-search"></i></button>
+                        </div>
+                        <div class="filter-group">
+                            <select>
+                                <option value="">T?t c?</option>
+                                <option value="admin">Qu?n tr? viên</option>
+                                <option value="user">Ngu?i dùng</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="users-grid">
+                    <div class="user-card">
+                        <div class="user-avatar">
+                            <img src="https://ui-avatars.com/api/?name=Admin+User" alt="User">
+                        </div>
+                        <div class="user-info">
+                            <h3>Admin</h3>
+                            <div class="user-role admin">ADMIN</div>
+                            <div class="user-email">admin@gmail.com</div>
+                        </div>
+                        <div class="user-actions">
+                            <button class="btn-view">Xem chi ti?t</button>
+                            <button class="btn-delete">Xóa</button>
+                        </div>
+                    </div>
+                    
+                    <div class="user-card">
+                        <div class="user-avatar">
+                            <img src="https://ui-avatars.com/api/?name=Customer+One" alt="User">
+                        </div>
+                        <div class="user-info">
+                            <h3>My</h3>
+                            <div class="user-role user">USER</div>
+                            <div class="user-email">customer1@gmail.com</div>
+                        </div>
+                        <div class="user-actions">
+                            <button class="btn-view">Xem chi ti?t</button>
+                            <button class="btn-delete">Xóa</button>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                
+            </div>
+
+            <div class="tab-content" id="banners">
+                <h2><i class="fas fa-images"></i> Qu?n lý banner</h2>
+                
+                <div class="banner-controls">
+                    <button class="btn-primary">Thêm banner m?i</button>
+                </div>
+                
+                <div class="banners-list">
+                    <div class="banner-card">
+                        <div class="banner-image">
+                            <img src="/assets/banners/banner1.jpg" alt="Banner">
+                            <div class="banner-status active">Hi?n th?</div>
+                        </div>
+                        <div class="banner-info">
+                            <h3>Banner gi?m giá Hamburgur</h3>
+                            <div class="banner-dates">
+                                <span><strong>B?t d?u:</strong> 2025-06-01</span>
+                                <span><strong>K?t thúc:</strong> 2025-06-30</span>
+                            </div>
+                            <div class="banner-position">Banner chính</div>
+                        </div>
+                        <div class="banner-actions">
+                            <button class="btn-edit"><i class="fas fa-edit"></i> Ch?nh s?a</button>
+                            <button class="btn-delete"><i class="fas fa-trash"></i> Xóa</button>
+                        </div>
+                    </div>
+                    
+                    <div class="banner-card">
+                        <div class="banner-image">
+                            <img src="/assets/banners/small1.jpg" alt="Banner">
+                            <div class="banner-status active">Hi?n th?</div>
+                        </div>
+                        <div class="banner-info">
+                            <h3>Banner gi?m giá Gà rán</h3>
+                            <div class="banner-dates">
+                                <span><strong>B?t d?u:</strong> 2025-05-15</span>
+                                <span><strong>K?t thúc:</strong> 2025-05-31</span>
+                            </div>
+                            <div class="banner-position">Banner ph?</div>
+                        </div>
+                        <div class="banner-actions">
+                            <button class="btn-edit"><i class="fas fa-edit"></i> Ch?nh s?a</button>
+                            <button class="btn-delete"><i class="fas fa-trash"></i> Xóa</button>
+                        </div>
+                    </div>
+
+                    <div class="banner-card">
+                        <div class="banner-image">
+                            <img src="/assets/banners/small2.jpg" alt="Banner">
+                            <div class="banner-status active">Hi?n th?</div>
+                        </div>
+                        <div class="banner-info">
+                            <h3>Banner gi?m giá Hamburgur</h3>
+                            <div class="banner-dates">
+                                <span><strong>B?t d?u:</strong> 2025-07-15</span>
+                                <span><strong>K?t thúc:</strong> 2025-07-31</span>
+                            </div>
+                            <div class="banner-position">Banner ph?</div>
+                        </div>
+                        <div class="banner-actions">
+                            <button class="btn-edit"><i class="fas fa-edit"></i> Ch?nh s?a</button>
+                            <button class="btn-delete"><i class="fas fa-trash"></i> Xóa</button>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="user-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Chi ti?t</h2>
+            <div class="modal-body">
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+    <script src="/assets/data/products.js"></script>
+
+    <script >
+        const formatCurrency = (price) => {
+            return price.toLocaleString('vi-VN') + ' ?';
+        }
+
+        const container = document.getElementById('productsContainer');
+
+        products.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+            <div class="product-image">
+                <img src="${product.image}" alt="${product.name}">
+            </div>
+            <div class="product-info">
+                <h3>${product.name}</h3>
+                <div class="product-meta">
+                <span>${formatCurrency(product.price)}</span>
+                <span>${product.category}</span>
+                </div>
+                <div class="product-brand">${product.description[0] || ''}</div>
+            </div>
+            <div class="product-actions">
+                <button class="btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                <button class="btn-delete"><i class="fas fa-trash"></i> Delete</button>
+            </div>
+            `;
+            container.appendChild(card);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Trang ch? - FFood</title>
+  <link rel="stylesheet" href="./../components/Customer/customer-header.css">
+  <link rel="stylesheet" href="./../components/Customer/customer-footer.css">
+  <link rel="stylesheet" href="Home.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="products.js"></script>
+</head>
+<body>
+
+  <div id="header-container"></div>
+
+  <section class="hero">
+    <div class="brand-list">
+      <ul>
+        <li onclick="window.location.href='/pages/Customer/Products/products.html'"><img src="./../assets/logos/chick.jpg" alt="Chick"><span>Gà rán</span></li>
+        <li onclick="window.location.href='/pages/Customer/Products/products.html'"><img src="./../assets/logos/burgur.jpg" alt="Burgur"><span>Hamburgur</span></li>
+        <li onclick="window.location.href='/pages/Customer/Products/products.html'"><img src="./../assets/logos/pizza.jpg" alt="Pizza"><span>Pizza</span></li>
+        <li onclick="window.location.href='/pages/Customer/Products/products.html'"><img src="./../assets/logos/drinks.jpg" alt="Drinks"><span>Ð? u?ng</span></li>
+      </ul>
+    </div>
+
+    <div class="main-banner">
+      <div class="slides">
+        <img src="./../assets/banners/banner1.jpg" alt="Banner 1" class="slide" />
+        <img src="./../assets/banners/banner2.jpg" alt="Banner 2" class="slide" />
+        <img src="./../assets/banners/banner3.jpg" alt="Banner 3" class="slide" />
+      </div>
+      <button class="nav prev" onclick="prevSlide()">&#10094;</button>
+      <button class="nav next" onclick="nextSlide()">&#10095;</button>
+    </div>
+
+    <div class="small-banners">
+      <img src="./../assets/banners/small1.jpg" alt="Small 1">
+      <img src="./../assets/banners/small2.jpg" alt="Small 2">
+    </div>
+  </section>
+
+  <section class="introduction">
+    <ul class="intro-list">
+      <li><img src="./../assets/products/gaSotCay.jpg" alt="Chick"><span class="sp">Gà s?t cay</span></li>
+      <li><img src="./../assets/products/burgurTom.png" alt="Burgur"><span class="sp">Burgur Tôm</span></li>
+      <li><img src="./../assets/products/pizzaXX.jpg" alt="Pizza"><span class="sp">Pizza xúc xích</span></li>
+      <li><img src="./../assets/products/pepsi.png" alt="Drinks"><span class="sp">Pepsi L?n</span></li>
+    </ul>
+  </section>
+
+  <section class="sales-banner">
+    <h2>Gi?m t?i <span>30% </span></h2>
+    <p>Mi?n phí giao hàng. S? d?ng mã: <strong>FFOOD</strong></p>
+    <a href="/products" class="shop-btn">Mua ngay</a>
+  </section>
+
+  <section class="home-products">
+    <h2><i class="fas fa-fire"></i> S?n ph?m bán ch?y</h2>
+    <div class="products-grid">
+      <div class="product-card" onclick="window.location.href='/pages/Customer/Products/products.html'">
+        <img src="./../assets/products/2gaGion.png" alt="2 Gà Giòn">
+        <h3>2 Gà Giòn</h3>
+        <p class="price">59.000?</p>
+      </div>
+
+      <div class="product-card" onclick="window.location.href='/pages/Customer/Products/products.html'">
+        <img src="./../assets/products/burgerBoPM.png" alt="Burger Bò Phô Mai">
+        <h3>Burger Bò Phô Mai</h3>
+        <p class="price">49.000?</p>
+      </div>
+
+      <div class="product-card" onclick="window.location.href='/pages/Customer/Products/products.html'">
+        <img src="./../assets/products/pzHaiSan.png" alt="Pizza H?i S?n">
+        <h3>Pizza H?i S?n</h3>
+        <p class="price">99.000?</p>
+      </div>
+
+      <div class="product-card" onclick="window.location.href='/pages/Customer/Products/products.html'">
+        <img src="./../assets/products/pepsi.png" alt="Pepsi">
+        <h3>Pepsi</h3>
+        <p class="price">19.000?</p>
+      </div>
+
+      <div class="product-card" onclick="window.location.href='/pages/Customer/Products/products.html'">
+        <img src="./../assets/products/gaNuggets.jpg" alt="Gà Nuggets">
+        <h3>Gà Nuggets</h3>
+        <p class="price">55.000?</p>
+      </div>
+
+      <div class="product-card" onclick="window.location.href='/pages/Customer/Products/products.html'">
+        <img src="./../assets/products/pzRauCu.jpg" alt="Pizza Rau C?">
+        <h3>Pizza Rau C?</h3>
+        <p class="price">95.000?</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="judgement">
+    <h2>C?m on hàng tri?u khách hàng dã ?ng h? FFood</h2>
+    <div class="judgement-images">
+      <img src="./../assets/customers/judgement1.jpg" alt="Customer 1">
+      <img src="./../assets/customers/judgement2.jpg" alt="Customer 2">
+      <img src="./../assets/customers/judgement3.jpg" alt="Customer 3">
+      <img src="./../assets/customers/judgement4.png" alt="Customer 4">
+      <img src="./../assets/customers/judgement5.jpg" alt="Customer 5">
+    </div>
+  </section>
+
+  <div id="footer-container"></div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      nextSlide();
+    });
+
+    fetch("./../components/Customer/header.html")
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById("header-container").innerHTML = data;
+      setupHeader(); 
+    });
+    fetch("./../components/Customer/footer.html")
+      .then(res => res.text())
+      .then(data => document.getElementById("footer-container").innerHTML = data);
+
+
+    function setupHeader() {
+      const isLoggedIn = localStorage.getItem("login") === "true";
+
+      const userBox = document.getElementById("userBox");
+      const loginBtn = document.getElementById("loginBtn");
+      const cartic = document.getElementById("cart");
+
+      if (!userBox || !loginBtn) return; 
+
+      if (isLoggedIn) {
+        loginBtn.style.display = "none";
+        userBox.style.display = "flex";
+        cartic.style.display = "flex";
+
+        const name = localStorage.getItem("name") || "Ngu?i dùng";
+        document.getElementById("userAvatar").textContent = "U";
+        document.getElementById("userName").textContent = `Xin chào ${name}`;
+      } else {
+        userBox.style.display = "none";
+        cartic.style.display = "none";
+        loginBtn.style.display = "inline-block";
+      }
+
+      const logoutBtn = document.querySelector(".logout-btn");
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", () => {
+          localStorage.removeItem("login");
+          localStorage.removeItem("username");
+          location.reload();
+        });
+      }
+    }
+
+    let currentIndex = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let slideInterval = setInterval(nextSlide, 4000);
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % totalSlides;
+      showSlide(currentIndex);
+    }
+
+    function prevSlide() {
+      currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+      showSlide(currentIndex);
+    }
+
+    document.querySelector('.prev').addEventListener('click', () => {
+      clearInterval(slideInterval);
+      prevSlide();
+      slideInterval = setInterval(nextSlide, 4000);
+    });
+
+    document.querySelector('.next').addEventListener('click', () => {
+      clearInterval(slideInterval);
+      nextSlide();
+      slideInterval = setInterval(nextSlide, 4000);
+    });
+
+
+  </script>
+
+</body>
+</html>
